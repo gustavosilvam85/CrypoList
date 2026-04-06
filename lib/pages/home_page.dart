@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/crypto.dart';
 import 'crypto_form_page.dart';
 import 'details_page.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -36,9 +37,10 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("CryptoList"),
+        elevation: 3,
+        title: Text("CryptoList", style: GoogleFonts.bebasNeue(fontSize: 28)),
         actions: [
-          IconButton(icon: Icon(Icons.add), onPressed: abrirFormulario),
+          IconButton(icon: const Icon(Icons.add), onPressed: abrirFormulario),
         ],
       ),
       body: ListView.builder(
@@ -47,13 +49,32 @@ class _HomePageState extends State<HomePage> {
           final crypto = cryptos[index];
 
           return Card(
-            margin: EdgeInsets.all(8),
+            margin: const EdgeInsets.all(8),
             child: ListTile(
-              title: Text(crypto.nome),
-              subtitle: Text(crypto.simbolo),
-              trailing: IconButton(
-                icon: Icon(Icons.delete),
-                onPressed: () => deletar(index),
+              title: Text(
+                crypto.nome,
+                style: GoogleFonts.poppins(fontSize: 16, color: Colors.black),
+              ),
+              subtitle: Text(
+                crypto.simbolo,
+                style: GoogleFonts.bebasNeue(fontSize: 28),
+              ),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    "R\$ ${(crypto.preco * crypto.quantidade).toStringAsFixed(2)}",
+                    style: GoogleFonts.bebasNeue(
+                      color: Colors.green,
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.delete),
+                    onPressed: () => deletar(index),
+                  ),
+                ],
               ),
               onTap: () {
                 Navigator.push(
