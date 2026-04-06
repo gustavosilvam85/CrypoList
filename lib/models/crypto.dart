@@ -11,7 +11,6 @@ class Crypto {
     required this.quantidade,
   });
 
-  // Converter para Map (útil futuramente)
   Map<String, dynamic> toMap() {
     return {
       'nome': nome,
@@ -21,7 +20,6 @@ class Crypto {
     };
   }
 
-  // Criar objeto a partir de Map
   factory Crypto.fromMap(Map<String, dynamic> map) {
     return Crypto(
       nome: map['nome'],
